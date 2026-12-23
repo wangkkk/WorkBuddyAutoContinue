@@ -1,0 +1,210 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WorkBuddyAutoContinue.ViewModels"
+        xmlns:views="using:WorkBuddyAutoContinue.Views"
+        x:Class="WorkBuddyAutoContinue.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="{Binding Loc[App.Name]}"
+        Icon="/Assets/app.ico"
+        Width="1180"
+        Height="780"
+        MinWidth="1020"
+        MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource PageBackground}"
+        FontFamily="{DynamicResource AppFont}">
+  <Grid ColumnDefinitions="282,*">
+    <Border Grid.Column="0"
+            Background="{DynamicResource SidebarBackground}"
+            BorderBrush="{DynamicResource CardBorder}"
+            BorderThickness="0,0,1,0">
+      <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="18,22,18,18">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="4,0,0,0">
+          <Border Width="40" Height="40" CornerRadius="11" Background="{DynamicResource LogoBrush}">
+            <PathIcon Width="20" Height="20" Foreground="White" Data="M8 5v14l11-7z" />
+          </Border>
+          <StackPanel Grid.Column="1" Margin="10,1,0,0" Spacing="2">
+            <TextBlock Text="{Binding Loc[App.Name]}"
+                       FontSize="13.5"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimary}"
+                       TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding Loc[App.Tagline]}"
+                       FontSize="11"
+                       Foreground="{DynamicResource TextSecondary}"
+                       TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1"
+                Margin="0,20,0,0"
+                Padding="12,9"
+                CornerRadius="10"
+                Background="{DynamicResource SubtleBackground}"
+                BorderBrush="{DynamicResource CardBorder}"
+                BorderThickness="1">
+          <StackPanel Orientation="Horizontal" Spacing="9">
+            <Ellipse Classes="dot" Classes.on="{Binding IsMonitoring}" />
+            <TextBlock Text="{Binding SidebarStatusText}"
+                       FontSize="12.5"
+                       FontWeight="Medium"
+                       Foreground="{DynamicResource TextPrimary}"
+                       VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2" Margin="0,18,0,0" Spacing="4">
+          <Button Classes="nav"
+                  Classes.active="{Binding IsMonitorPage}"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="Monitor">
+            <StackPanel Orientation="Horizontal" Spacing="11">
+              <PathIcon Width="17" Height="17" Data="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z" />
+              <TextBlock Text="{Binding Loc[Nav.Monitor]}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Classes="nav"
+                  Classes.active="{Binding IsPresetsPage}"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="Presets">
+            <StackPanel Orientation="Horizontal" Spacing="11">
+              <PathIcon Width="17" Height="17" Data="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h10v2H4v-2z" />
+              <TextBlock Text="{Binding Loc[Nav.Presets]}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Classes="nav"
+                  Classes.active="{Binding IsSettingsPage}"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="Settings">
+            <StackPanel Orientation="Horizontal" Spacing="11">
+              <PathIcon Width="17" Height="17" Data="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
+              <TextBlock Text="{Binding Loc[Nav.Settings]}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Classes="nav"
+                  Classes.active="{Binding IsLogsPage}"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="Logs">
+            <StackPanel Orientation="Horizontal" Spacing="11">
+              <PathIcon Width="17" Height="17" Data="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+              <TextBlock Text="{Binding Loc[Nav.Logs]}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <Border Grid.Row="4"
+                Background="{DynamicResource SubtleBackground}"
+                BorderBrush="{DynamicResource CardBorder}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="14,13">
+          <StackPanel Spacing="5">
+            <TextBlock Text="{Binding SidebarNextLabel}"
+                       FontSize="11"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextMuted}" />
+            <TextBlock Text="{Binding SidebarCountdown}"
+                       IsVisible="{Binding SidebarHasNext}"
+                       FontFamily="{DynamicResource NumberFont}"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimary}" />
+            <TextBlock Text="{Binding Loc[Sidebar.NoPlan]}"
+                       IsVisible="{Binding !SidebarHasNext}"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondary}"
+                       Margin="0,3,0,2" />
+            <StackPanel IsVisible="{Binding SidebarHasNext}" Spacing="3" Margin="0,2,0,0">
+              <TextBlock Text="{Binding SidebarNextTarget}"
+                         FontSize="11.5"
+                         Foreground="{DynamicResource TextSecondary}" />
+              <TextBlock Text="{Binding SidebarPreset}"
+                         FontSize="11.5"
+                         FontWeight="SemiBold"
+                         Foreground="{DynamicResource Accent}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="5"
+                   Margin="4,14,0,0"
+                   Text="v1.0.0 · Windows"
+                   FontSize="11"
+                   Foreground="{DynamicResource TextMuted}" />
+      </Grid>
+    </Border>
+
+    <Grid Grid.Column="1" RowDefinitions="Auto,*">
+      <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="28,22,28,16">
+        <StackPanel Spacing="4" Margin="0,0,20,0">
+          <TextBlock Classes="pageTitle" Text="{Binding HeaderTitle}" />
+          <TextBlock Classes="pageSubtitle" Text="{Binding HeaderSubtitle}" MaxWidth="720" />
+        </StackPanel>
+        <Border Grid.Column="1"
+                VerticalAlignment="Top"
+                Background="#E9EEF5"
+                CornerRadius="10"
+                Padding="3">
+          <StackPanel Orientation="Horizontal" Spacing="2">
+            <Button Classes="lang"
+                    Classes.active="{Binding IsChinese}"
+                    Content="中文"
+                    Command="{Binding SetLanguageCommand}"
+                    CommandParameter="zh-CN" />
+            <Button Classes="lang"
+                    Classes.active="{Binding IsEnglish}"
+                    Content="EN"
+                    Command="{Binding SetLanguageCommand}"
+                    CommandParameter="en-US" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <ContentControl Grid.Row="1" Content="{Binding CurrentPage}">
+        <ContentControl.DataTemplates>
+          <DataTemplate DataType="vm:MonitorViewModel">
+            <views:MonitorView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:PresetsViewModel">
+            <views:PresetsView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:SettingsViewModel">
+            <views:SettingsView />
+          </DataTemplate>
+          <DataTemplate DataType="vm:LogViewModel">
+            <views:LogView />
+          </DataTemplate>
+        </ContentControl.DataTemplates>
+      </ContentControl>
+    </Grid>
+
+    <Border Grid.Column="0"
+            Grid.ColumnSpan="2"
+            IsVisible="{Binding IsDialogOpen}"
+            Background="#73101828">
+      <Border Classes="card"
+              Width="440"
+              Padding="24,20"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+        <StackPanel Spacing="12">
+          <TextBlock Text="{Binding DialogTitle}"
+                     FontSize="16"
+                     FontWeight="SemiBold"
+                     Foreground="{DynamicResource TextPrimary}"
+                     TextWrapping="Wrap" />
+          <TextBlock Text="{Binding DialogMessage}"
+                     FontSize="13"
+                     Foreground="{DynamicResource TextSecondary}"
+                     TextWrapping="Wrap"
+                     LineHeight="20" />
+          <Button Classes="primary"
+                  HorizontalAlignment="Right"
+                  Content="{Binding Loc[Prompt.Dismiss]}"
+                  Command="{Binding DismissDialogCommand}" />
+        </StackPanel>
+      </Border>
+    </Border>
+  </Grid>
+</Window>

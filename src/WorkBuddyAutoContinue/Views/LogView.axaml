@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WorkBuddyAutoContinue.ViewModels"
+             xmlns:models="using:WorkBuddyAutoContinue.Models"
+             x:Class="WorkBuddyAutoContinue.Views.LogView"
+             x:DataType="vm:LogViewModel">
+  <Grid Margin="28,0,28,24" RowDefinitions="Auto,*" RowSpacing="12">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="14">
+      <TextBlock Text="{Binding LogFileHint}"
+                 Classes="muted"
+                 VerticalAlignment="Center"
+                 TextTrimming="CharacterEllipsis" />
+      <Button Grid.Column="1"
+              Classes="secondary"
+              Content="{Binding Loc[Logs.Clear]}"
+              Command="{Binding ClearCommand}" />
+    </Grid>
+
+    <Border Grid.Row="1" Classes="card" Padding="0" ClipToBounds="True">
+      <Grid>
+        <ScrollViewer x:Name="LogScroll"
+                      Padding="14,12"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+          <ItemsControl ItemsSource="{Binding Entries}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="models:LogEntry">
+                <Grid ColumnDefinitions="Auto,Auto,*" Margin="0,3.5">
+                  <TextBlock Text="{Binding TimeLabel}"
+                             FontFamily="{DynamicResource MonoFont}"
+                             FontSize="12.5"
+                             Foreground="{DynamicResource TextMuted}" />
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding StageLabel}"
+                             FontFamily="{DynamicResource MonoFont}"
+                             FontSize="12.5"
+                             FontWeight="SemiBold"
+                             Foreground="{DynamicResource Accent}"
+                             Margin="6,0,0,0" />
+                  <TextBlock Grid.Column="2"
+                             Text="{Binding Message}"
+                             FontFamily="{DynamicResource MonoFont}"
+                             FontSize="12.5"
+                             Foreground="{DynamicResource TextPrimary}"
+                             Margin="6,0,0,0"
+                             TextWrapping="Wrap"
+                             LineHeight="20" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+
+        <TextBlock Text="{Binding Loc[Logs.Empty]}"
+                   IsVisible="{Binding IsEmpty}"
+                   FontSize="13"
+                   Foreground="{DynamicResource TextSecondary}"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center"
+                   MaxWidth="420"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

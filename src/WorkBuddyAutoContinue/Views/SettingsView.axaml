@@ -1,0 +1,202 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WorkBuddyAutoContinue.ViewModels"
+             x:Class="WorkBuddyAutoContinue.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="28,0,28,24" Spacing="16">
+
+      <Border Classes="card" Padding="20,18">
+        <StackPanel Spacing="13">
+          <TextBlock Classes="sectionTitle" Text="{Binding Loc[Settings.TargetTitle]}" />
+          <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+            <Button Grid.Column="0"
+                    Classes="choice"
+                    Classes.selected="{Binding IsTargetBoth}"
+                    Command="{Binding SelectTargetCommand}"
+                    CommandParameter="Both">
+              <StackPanel Spacing="5">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                  <TextBlock Text="{Binding Loc[Settings.TargetBoth]}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" />
+                  <PathIcon Grid.Column="1" Width="16" Height="16" Foreground="{DynamicResource Accent}" IsVisible="{Binding IsTargetBoth}" Data="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" />
+                </Grid>
+                <TextBlock Text="{Binding Loc[Settings.TargetBothHint]}" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" />
+              </StackPanel>
+            </Button>
+            <Button Grid.Column="1"
+                    Classes="choice"
+                    Classes.selected="{Binding IsTargetChina}"
+                    Command="{Binding SelectTargetCommand}"
+                    CommandParameter="China">
+              <StackPanel Spacing="5">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                  <TextBlock Text="{Binding Loc[Settings.TargetChina]}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" />
+                  <PathIcon Grid.Column="1" Width="16" Height="16" Foreground="{DynamicResource Accent}" IsVisible="{Binding IsTargetChina}" Data="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" />
+                </Grid>
+                <TextBlock Text="{Binding Loc[Settings.TargetChinaHint]}" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" />
+              </StackPanel>
+            </Button>
+            <Button Grid.Column="2"
+                    Classes="choice"
+                    Classes.selected="{Binding IsTargetInternational}"
+                    Command="{Binding SelectTargetCommand}"
+                    CommandParameter="International">
+              <StackPanel Spacing="5">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                  <TextBlock Text="{Binding Loc[Settings.TargetInternational]}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" />
+                  <PathIcon Grid.Column="1" Width="16" Height="16" Foreground="{DynamicResource Accent}" IsVisible="{Binding IsTargetInternational}" Data="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" />
+                </Grid>
+                <TextBlock Text="{Binding Loc[Settings.TargetInternationalHint]}" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" />
+              </StackPanel>
+            </Button>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" Padding="20,18">
+        <StackPanel Spacing="13">
+          <TextBlock Classes="sectionTitle" Text="{Binding Loc[Settings.TriggerTitle]}" />
+          <Grid ColumnDefinitions="*,*,*" ColumnSpacing="22">
+            <StackPanel Grid.Column="0" Spacing="5">
+              <TextBlock Classes="fieldLabel" Text="{Binding Loc[Settings.OffsetLabel]}" />
+              <TextBlock Classes="hint" Text="{Binding Loc[Settings.OffsetHint]}" />
+              <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                <NumericUpDown Value="{Binding TriggerOffsetSeconds, Mode=TwoWay}"
+                               Minimum="0"
+                               Maximum="600"
+                               Increment="1"
+                               FormatString="0"
+                               Width="136" />
+                <TextBlock Text="{Binding Loc[Common.Seconds]}"
+                           FontSize="12.5"
+                           Foreground="{DynamicResource TextSecondary}"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="5">
+              <TextBlock Classes="fieldLabel" Text="{Binding Loc[Settings.CooldownLabel]}" />
+              <TextBlock Classes="hint" Text="{Binding Loc[Settings.CooldownHint]}" />
+              <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                <NumericUpDown Value="{Binding CooldownSeconds, Mode=TwoWay}"
+                               Minimum="30"
+                               Maximum="1800"
+                               Increment="10"
+                               FormatString="0"
+                               Width="150" />
+                <TextBlock Text="{Binding Loc[Common.Seconds]}"
+                           FontSize="12.5"
+                           Foreground="{DynamicResource TextSecondary}"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="5">
+              <TextBlock Classes="fieldLabel" Text="{Binding Loc[Settings.IgnoreLabel]}" TextWrapping="Wrap" />
+              <TextBlock Classes="hint" Text="{Binding Loc[Settings.IgnoreHint]}" />
+              <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                <NumericUpDown Value="{Binding ManualIgnoreHours, Mode=TwoWay}"
+                               Minimum="0"
+                               Maximum="168"
+                               Increment="1"
+                               FormatString="0"
+                               Width="120" />
+                <TextBlock Text="{Binding Loc[Common.Hours]}"
+                           FontSize="12.5"
+                           Foreground="{DynamicResource TextSecondary}"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" Padding="20,18">
+        <StackPanel Spacing="13">
+          <TextBlock Classes="sectionTitle" Text="{Binding Loc[Settings.WakeTitle]}" />
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+            <ToggleSwitch IsChecked="{Binding WakeFromSleep, Mode=TwoWay}" VerticalAlignment="Top" Margin="0,1,0,0" />
+            <StackPanel Grid.Column="1" Spacing="3">
+              <TextBlock Text="{Binding Loc[Settings.WakeToggle]}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Loc[Settings.WakeToggleHint]}" Classes="hint" />
+            </StackPanel>
+          </Grid>
+
+          <Border Background="{DynamicResource SubtleBackground}"
+                  BorderBrush="{DynamicResource CardBorder}"
+                  BorderThickness="1"
+                  CornerRadius="12"
+                  Padding="14,12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+              <StackPanel Spacing="6">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Ellipse Classes="dot" Classes.ok="{Binding Wake.IsReady}" Classes.warn="{Binding Wake.IsWarning}" />
+                  <TextBlock Text="{Binding Wake.StatusText}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" />
+                </StackPanel>
+                <TextBlock IsVisible="{Binding Wake.ShowGuide}"
+                           Text="{Binding Wake.GuideText}"
+                           FontSize="12"
+                           Foreground="{DynamicResource TextSecondary}"
+                           TextWrapping="Wrap"
+                           LineHeight="18" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <Button Classes="primary"
+                        Padding="12,7"
+                        FontSize="12"
+                        Content="{Binding Loc[Monitor.WakeAutoEnable]}"
+                        Command="{Binding Wake.EnableCommand}"
+                        IsVisible="{Binding Wake.CanAutoEnable}"
+                        IsEnabled="{Binding !Wake.IsBusy}" />
+                <Button Classes="secondary"
+                        Padding="12,7"
+                        FontSize="12"
+                        Content="{Binding Loc[Monitor.WakeOpenSettings]}"
+                        Command="{Binding Wake.OpenSettingsCommand}"
+                        IsVisible="{Binding Wake.ShowOpenSettings}"
+                        IsEnabled="{Binding !Wake.IsBusy}" />
+                <Button Classes="ghost"
+                        Content="{Binding Loc[Monitor.WakeCheck]}"
+                        Command="{Binding Wake.RecheckCommand}"
+                        IsEnabled="{Binding !Wake.IsBusy}" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" Padding="20,18">
+        <StackPanel Spacing="14">
+          <TextBlock Classes="sectionTitle" Text="{Binding Loc[Settings.GeneralTitle]}" />
+
+          <StackPanel Spacing="3">
+            <CheckBox IsChecked="{Binding StartMonitoringOnLaunch, Mode=TwoWay}"
+                      Content="{Binding Loc[Settings.AutoStart]}" />
+            <TextBlock Classes="hint" Text="{Binding Loc[Settings.AutoStartHint]}" Margin="28,0,0,0" />
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Classes="fieldLabel" Text="{Binding Loc[Settings.LanguageLabel]}" />
+            <TextBlock Classes="hint" Text="{Binding Loc[Settings.LanguageHint]}" />
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,3,0,0">
+              <Button Classes="choiceSmall"
+                      Classes.selected="{Binding IsChinese}"
+                      Content="简体中文"
+                      Command="{Binding SelectLanguageCommand}"
+                      CommandParameter="zh-CN" />
+              <Button Classes="choiceSmall"
+                      Classes.selected="{Binding IsEnglish}"
+                      Content="English"
+                      Command="{Binding SelectLanguageCommand}"
+                      CommandParameter="en-US" />
+            </StackPanel>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,2,0,0">
+            <PathIcon Width="14" Height="14" Foreground="{DynamicResource Success}" Data="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" />
+            <TextBlock Classes="hint" Text="{Binding Loc[Common.SaveHint]}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

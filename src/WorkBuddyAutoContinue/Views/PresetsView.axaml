@@ -1,0 +1,123 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WorkBuddyAutoContinue.ViewModels"
+             x:Class="WorkBuddyAutoContinue.Views.PresetsView"
+             x:DataType="vm:PresetsViewModel">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="28,0,28,24" Spacing="16">
+
+      <Border Classes="card" Padding="20,18">
+        <StackPanel Spacing="14">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+            <StackPanel Spacing="5">
+              <TextBlock Text="{Binding CounterTitle}"
+                         FontSize="19"
+                         FontWeight="Bold"
+                         Foreground="{DynamicResource TextPrimary}" />
+              <TextBlock Text="{Binding NextPresetText}"
+                         FontSize="13"
+                         FontWeight="SemiBold"
+                         Foreground="{DynamicResource Accent}" />
+              <TextBlock Text="{Binding Loc[Presets.ClampHint]}"
+                         IsVisible="{Binding ShowClampHint}"
+                         Classes="hint"
+                         Margin="0,2,0,0" />
+            </StackPanel>
+            <Button Grid.Column="1"
+                    Classes="secondary"
+                    VerticalAlignment="Center"
+                    Content="{Binding Loc[Presets.ResetCounter]}"
+                    Command="{Binding ResetCounterCommand}" />
+          </Grid>
+
+          <Border Background="{DynamicResource SubtleBackground}"
+                  BorderBrush="{DynamicResource CardBorder}"
+                  BorderThickness="1"
+                  CornerRadius="12"
+                  Padding="14,10">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+              <ToggleSwitch IsChecked="{Binding AlwaysUseFirstPreset, Mode=TwoWay}" VerticalAlignment="Center" />
+              <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Loc[Presets.AlwaysFirst]}"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimary}"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Loc[Presets.AlwaysFirstHint]}"
+                           Classes="hint" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <ItemsControl ItemsSource="{Binding Presets}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:PresetItemViewModel">
+            <Border Classes="card" Padding="14,14" Margin="0,0,0,12">
+              <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="0">
+                <Border MinWidth="74"
+                        Height="40"
+                        CornerRadius="10"
+                        Background="{DynamicResource AccentSoft}"
+                        VerticalAlignment="Top"
+                        Padding="10,0">
+                  <TextBlock Text="{Binding Label}"
+                             FontSize="12.5"
+                             FontWeight="SemiBold"
+                             Foreground="{DynamicResource Accent}"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center" />
+                </Border>
+
+                <TextBox Grid.Column="1"
+                         Classes="preset"
+                         Margin="14,0"
+                         Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         Watermark="{Binding Loc[Presets.Placeholder]}"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         MinHeight="68"
+                         MaxHeight="150" />
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Top">
+                  <Button Classes="icon"
+                          Command="{Binding MoveUpCommand}"
+                          IsEnabled="{Binding CanMoveUp}"
+                          ToolTip.Tip="{Binding Loc[Presets.MoveUp]}">
+                    <PathIcon Width="16" Height="16" Data="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+                  </Button>
+                  <Button Classes="icon"
+                          Command="{Binding MoveDownCommand}"
+                          IsEnabled="{Binding CanMoveDown}"
+                          ToolTip.Tip="{Binding Loc[Presets.MoveDown]}">
+                    <PathIcon Width="16" Height="16" Data="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+                  </Button>
+                  <Button Classes="icon danger"
+                          Command="{Binding RemoveCommand}"
+                          IsEnabled="{Binding CanRemove}"
+                          ToolTip.Tip="{Binding Loc[Presets.Remove]}">
+                    <PathIcon Width="16" Height="16" Data="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5-1-1h-5l-1 1H5v2h14V4h-3.5z" />
+                  </Button>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <StackPanel Orientation="Horizontal" Spacing="14">
+        <Button Classes="primary" Command="{Binding AddCommand}">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <PathIcon Width="15" Height="15" Data="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            <TextBlock Text="{Binding Loc[Presets.Add]}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <TextBlock Text="{Binding Loc[Presets.EmptyHint]}"
+                   Classes="hint"
+                   VerticalAlignment="Center" />
+      </StackPanel>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

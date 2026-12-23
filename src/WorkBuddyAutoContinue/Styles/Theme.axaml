@@ -1,0 +1,51 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <FontFamily x:Key="AppFont">Microsoft YaHei UI, Segoe UI</FontFamily>
+  <FontFamily x:Key="NumberFont">avares://Avalonia.Fonts.Inter/Assets#Inter</FontFamily>
+  <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, Microsoft YaHei UI</FontFamily>
+
+  <Color x:Key="SystemAccentColor">#0F766E</Color>
+  <Color x:Key="SystemAccentColorDark1">#0B5F59</Color>
+  <Color x:Key="SystemAccentColorDark2">#084C47</Color>
+  <Color x:Key="SystemAccentColorDark3">#063A36</Color>
+  <Color x:Key="SystemAccentColorLight1">#14B8A6</Color>
+  <Color x:Key="SystemAccentColorLight2">#2DD4BF</Color>
+  <Color x:Key="SystemAccentColorLight3">#5EEAD4</Color>
+
+  <SolidColorBrush x:Key="PageBackground" Color="#F3F5FA" />
+  <SolidColorBrush x:Key="SidebarBackground" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="CardBackground" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="CardBorder" Color="#E5EAF2" />
+  <SolidColorBrush x:Key="SubtleBackground" Color="#F8FAFC" />
+  <SolidColorBrush x:Key="TextPrimary" Color="#142033" />
+  <SolidColorBrush x:Key="TextSecondary" Color="#64748B" />
+  <SolidColorBrush x:Key="TextMuted" Color="#94A3B8" />
+  <SolidColorBrush x:Key="Accent" Color="#0F766E" />
+  <SolidColorBrush x:Key="AccentHover" Color="#0D9488" />
+  <SolidColorBrush x:Key="AccentPressed" Color="#0B5F59" />
+  <SolidColorBrush x:Key="AccentSoft" Color="#E6F6F4" />
+  <SolidColorBrush x:Key="AccentBright" Color="#5EEAD4" />
+  <SolidColorBrush x:Key="Mint" Color="#5EEAD4" />
+  <SolidColorBrush x:Key="MintHover" Color="#99F6E4" />
+  <SolidColorBrush x:Key="MintPressed" Color="#2DD4BF" />
+  <SolidColorBrush x:Key="NavHover" Color="#F1F5F9" />
+  <SolidColorBrush x:Key="NavActive" Color="#E7F6F4" />
+  <SolidColorBrush x:Key="Success" Color="#10B981" />
+  <SolidColorBrush x:Key="Warning" Color="#D97706" />
+  <SolidColorBrush x:Key="WarningSoft" Color="#FFF7E8" />
+  <SolidColorBrush x:Key="Danger" Color="#DC2626" />
+  <SolidColorBrush x:Key="HeroText" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="HeroMuted" Color="#C3D0E2" />
+  <SolidColorBrush x:Key="HeroSubtle" Color="#9FB3CC" />
+
+  <LinearGradientBrush x:Key="HeroBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Color="#12233F" Offset="0" />
+    <GradientStop Color="#1A365D" Offset="0.58" />
+    <GradientStop Color="#155E63" Offset="1" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="LogoBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Color="#1B3B66" Offset="0" />
+    <GradientStop Color="#0F8F86" Offset="1" />
+  </LinearGradientBrush>
+</ResourceDictionary>

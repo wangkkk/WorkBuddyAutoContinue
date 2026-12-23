@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WorkBuddyAutoContinue/WorkBuddyAutoContinue.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WorkBuddyAutoContinue.Tests/WorkBuddyAutoContinue.Tests.csproj" />
+  </Folder>
+</Solution>
