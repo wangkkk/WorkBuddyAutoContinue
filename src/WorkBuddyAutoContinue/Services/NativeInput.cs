@@ -10,12 +10,18 @@ internal static class NativeInput
     private const ushort VkControl = 0x11;
     private const ushort VkReturn = 0x0D;
     private const ushort VkV = 0x56;
+    private const ushort VkA = 0x41;
+    private const ushort VkBack = 0x08;
     private const uint MouseEventFLeftDown = 0x0002;
     private const uint MouseEventFLeftUp = 0x0004;
     private const uint CfUnicodeText = 13;
     private const uint GmemMoveable = 0x0002;
 
     public static void SendCtrlV() => SendChord(VkControl, VkV);
+
+    public static void SendCtrlA() => SendChord(VkControl, VkA);
+
+    public static void SendBackspace() => SendKey(VkBack);
 
     public static void SendEnter() => SendKey(VkReturn);
 

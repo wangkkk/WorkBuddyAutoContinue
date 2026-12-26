@@ -29,7 +29,7 @@ The UI is built with Avalonia using the MVVM pattern, with support for both Chin
 
 - Windows 10 / 11 (x64).
 - `dist\WorkBuddyAutoContinue.exe` is a self-contained, single-file executable. No separate .NET runtime installation is required.
-- The WorkBuddy window must remain open. It can stay behind other windows, but must not be minimized to the system tray, otherwise its UI text cannot be read.
+- The WorkBuddy window must remain open and must not be closed. It may be covered by other windows; once a plan is detected, a minimized window is restored automatically at trigger time and the message is sent. While minimized, however, new limit notices cannot be read, so keep the window open (covered is fine) if you want continued detection.
 
 ## Getting Started
 
@@ -64,7 +64,7 @@ The time parser supports both absolute and relative time expressions:
 - Chinese relative times: `明天 08:00`, `30 分钟后`, and similar expressions.
 - English relative times: `in 25 minutes` and similar expressions.
 
-The tool relies on accessible UI text provided by WorkBuddy. It may fail to read the window if WorkBuddy is minimized to the system tray or if the application has just started and its UI has not finished rendering.
+The tool relies on accessible UI text provided by WorkBuddy. It may fail to read the window if WorkBuddy is minimized to the system tray or if the application has just started and its UI has not finished rendering. Minimizing only prevents discovering new limit notices; already detected and saved plans are unaffected, and the window is restored automatically at trigger time.
 
 When this happens, the log records **Unable to read window text**, and no continuation message is sent.
 
@@ -180,7 +180,7 @@ tests/WorkBuddyAutoContinue.Tests/
 
 **The window list is empty or shows "Unable to read text"**
 
-Make sure the WorkBuddy main window has not been minimized to the system tray. Restore it and click **Rescan**. If the problem persists, try restarting WorkBuddy.
+Make sure the WorkBuddy main window has not been minimized to the system tray. Restore it and click **Rescan**. If you cannot keep it open, minimize it only after the limit notice has been detected; the window is restored automatically at trigger time. If the problem persists, try restarting WorkBuddy.
 
 **Nothing was sent at the scheduled time**
 
