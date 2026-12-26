@@ -125,9 +125,9 @@ internal static partial class WorkBuddyAccessibilityReader
         }
     }
 
-    [GeneratedRegex(@"输入消息|今天.*(?:做些什么|帮你)|Type a message|What can I help|Quick Q&A|快速问答", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"输入消息|今天.*(?:做些什么|帮你)|有什么可以帮你|Type a message|What can I help|Ask anything|Ask a question|Quick Q&A|快速问答", RegexOptions.IgnoreCase)]
     private static partial Regex InputHintRegex();
 
-    [GeneratedRegex(@"^[\s\uFEFF\u200B]*(?:输入消息|今天.*(?:做些什么|帮你)|Type a message|What can I help|Quick Q&A|快速问答)", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"^[\s\uFEFF\u200B]*(?:输入消息|今天.*(?:做些什么|帮你)|有什么可以帮你|Type a message|What can I help|Ask anything|Ask a question|Quick Q&A|快速问答)", RegexOptions.IgnoreCase)]
     private static partial Regex PlaceholderRegex();
 }

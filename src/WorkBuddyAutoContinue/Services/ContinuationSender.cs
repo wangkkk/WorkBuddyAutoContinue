@@ -36,11 +36,6 @@ internal sealed class ContinuationSender
         var before = input is null ? null : WorkBuddyAccessibilityReader.ReadValue(input);
         var canReadInput = input is not null && before is not null;
 
-        if (canReadInput && HasDraft(before))
-        {
-            return Fail("send.inputHasDraft");
-        }
-
         if (input is not null)
         {
             FocusInput(input, bounds);
@@ -65,19 +60,34 @@ internal sealed class ContinuationSender
 
         try
         {
+            var hadDraft = canReadInput && HasDraft(before);
+            if (hadDraft)
+            {
+                NativeInput.SendCtrlA();
+                Thread.Sleep(70);
+                NativeInput.SendBackspace();
+                Thread.Sleep(140);
+            }
+            else if (!canReadInput)
+            {
+                // Focus could not be confirmed; select-all lets the paste replace any existing draft instead of appending.
+                NativeInput.SendCtrlA();
+                Thread.Sleep(70);
+            }
+
             NativeInput.SendCtrlV();
             if (canReadInput)
             {
-                var probe = BuildProbe(text);
-                var pasted = WaitFor(() =>
+                var expected = Normalize(text);
+                if (!WaitFor(() => MatchesValue(input!, expected), 700))
                 {
-                    var value = WorkBuddyAccessibilityReader.ReadValue(input!);
-                    return value is not null && Normalize(value).Contains(probe, StringComparison.Ordinal);
-                }, 700);
-
-                if (!pasted)
-                {
-                    return Fail("send.pasteFailed");
+                    NativeInput.SendCtrlA();
+                    Thread.Sleep(80);
+                    NativeInput.SendCtrlV();
+                    if (!WaitFor(() => MatchesValue(input!, expected), 800))
+                    {
+                        return Fail("send.pasteFailed");
+                    }
                 }
             }
             else
@@ -162,16 +172,16 @@ internal sealed class ContinuationSender
         return trimmed.Length > 0 && !WorkBuddyAccessibilityReader.LooksLikePlaceholder(trimmed);
     }
 
-    private static string BuildProbe(string text)
-    {
-        var normalized = Normalize(text);
-        return normalized.Length <= 12 ? normalized : normalized[..12];
-    }
-
     private static string Normalize(string value)
     {
         var cleaned = value.Replace("\uFEFF", "").Replace("\u200B", "");
         return string.Join(' ', cleaned.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+    }
+
+    private static bool MatchesValue(AutomationElement input, string expected)
+    {
+        var value = WorkBuddyAccessibilityReader.ReadValue(input);
+        return value is not null && string.Equals(Normalize(value), expected, StringComparison.Ordinal);
     }
 
     private static bool WaitFor(Func<bool> condition, int timeoutMilliseconds)
